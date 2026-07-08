@@ -5,7 +5,6 @@ const Footer = () => {
   const quickLinks = [
     { name: 'About Us', path: '/about' },
     { name: 'Solar', path: '/solar' },
-    { name: 'Careers', path: '/careers' },
     { name: 'Contact', path: '/contact' }
   ];
 
@@ -39,20 +38,20 @@ const Footer = () => {
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-gray-800">
 
-          {/* Company Info */}
+          {/* Company Info - BIGGER LOGO */}
           <div className="lg:col-span-1">
             <a href="/" className="inline-block">
               <img 
                 src="/images/logo/logo-footer.png" 
                 alt="Linear Power Systems Ltd" 
-                className="h-20 md:h-24 w-auto object-contain"
+                className="h-24 md:h-28 lg:h-32 w-auto object-contain"
                 onError={(e) => {
                   e.target.onerror = null;
                   e.target.style.display = 'none';
                   const parent = e.target.parentElement;
                   const fallback = document.createElement('div');
-                  fallback.className = 'w-24 h-24 bg-gradient-to-br from-[#006D77] to-[#008B8B] rounded-2xl flex items-center justify-center shadow-lg';
-                  fallback.innerHTML = '<span class="text-white font-extrabold text-4xl">LPS</span>';
+                  fallback.className = 'w-28 h-28 md:w-32 md:h-32 lg:w-36 lg:h-36 bg-gradient-to-br from-[#006D77] to-[#008B8B] rounded-2xl flex items-center justify-center shadow-lg';
+                  fallback.innerHTML = '<span class="text-white font-extrabold text-4xl md:text-5xl">LPS</span>';
                   parent.appendChild(fallback);
                 }}
               />

@@ -73,4 +73,56 @@
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-[#00555C];
   }
+
+  .header-blur {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .hero-slide {
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .nav-link {
+    position: relative;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2.5px;
+    background: #006D77;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  .slide-indicator {
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .slide-indicator.active {
+    background: #006D77;
+    width: 32px;
+  }
 }

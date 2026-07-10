@@ -1,160 +1,138 @@
-import React, { useState } from 'react';
-import { ChevronRight, MapPin, Calendar } from 'lucide-react';
+// components/Products.js
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Battery, Sun, Zap, Lock, Shield, Cable } from 'lucide-react';
 
-const Projects = () => {
-  const [filter, setFilter] = useState('all');
-
-  const projects = [
+const Products = () => {
+  const products = [
     {
-      title: 'MV Switchgear Installation',
-      location: 'Mombasa Industrial Area',
-      image: '/images/projects/project-industrial.jpg',
-      year: '2024',
-      scope: '11kV Switchgear, 10 Panels',
-      category: 'switchgear',
-      link: '/projects/mombasa-industrial'
+      icon: Battery,
+      name: 'UPS Systems',
+      image: 'https://picsum.photos/seed/ups/800/600',
+      specs: '1kVA - 500kVA',
+      description: 'Uninterruptible power supply systems for critical loads and backup power.',
+      brands: ['Schneider Electric', 'Siemens', 'ABB'],
+      applications: ['Data Centers', 'Hospitals', 'Industrial Plants', 'Commercial Buildings'],
+      link: '/products/ups'
     },
     {
-      title: 'VFD Retrofit Project',
-      location: 'Nairobi Industrial Area',
-      image: '/images/projects/project-commercial.jpg',
-      year: '2023',
-      scope: '250kW VFDs, MCC Upgrade',
-      category: 'vfd',
-      link: '/projects/nairobi-industrial'
+      icon: Sun,
+      name: 'Solar Panels',
+      image: 'https://picsum.photos/seed/solarpanels/800/600',
+      specs: '100W - 600W',
+      description: 'High-efficiency solar panels from leading manufacturers.',
+      brands: ['Jinko Solar', 'Canadian Solar', 'Trina Solar'],
+      applications: ['Residential', 'Commercial', 'Industrial', 'Utility Scale'],
+      link: '/products/solar'
     },
     {
-      title: 'Distribution Board Manufacturing',
-      location: 'Athi River Export Zone',
-      image: '/images/projects/project-residential.jpg',
-      year: '2024',
-      scope: '50 Distribution Boards',
-      category: 'distribution',
-      link: '/projects/athi-river'
+      icon: Zap,
+      name: 'Generators',
+      image: 'https://picsum.photos/seed/generators/800/600',
+      specs: '5kVA - 2000kVA',
+      description: 'Diesel, gas, and hybrid generators for backup and prime power.',
+      brands: ['Cummins', 'Caterpillar', 'Kohler'],
+      applications: ['Industrial', 'Commercial', 'Residential', 'Construction Sites'],
+      link: '/products/generators'
     },
     {
-      title: 'Control Panel Building',
-      location: 'Industrial Area, Nairobi',
-      image: '/images/projects/project-solar-farm.jpg',
-      year: '2023',
-      scope: 'Automation Panels, PLC Integration',
-      category: 'control',
-      link: '/projects/nairobi-control-panels'
+      icon: Lock,
+      name: 'Access Control',
+      image: 'https://picsum.photos/seed/accesscontrol/800/600',
+      specs: 'Biometric, RFID, Smart',
+      description: 'Advanced access control systems for security and management.',
+      brands: ['Hikvision', 'Dahua', 'ZKTeco'],
+      applications: ['Corporate Offices', 'Residential', 'Government', 'Educational'],
+      link: '/products/access-control'
     },
     {
-      title: 'LV Main Switchboard',
-      location: 'Westlands, Nairobi',
-      image: '/images/projects/project-industrial.jpg',
-      year: '2024',
-      scope: '5000A Main Switchboard',
-      category: 'switchgear',
-      link: '/projects/westlands-commercial'
+      icon: Shield,
+      name: 'Security Systems',
+      image: 'https://picsum.photos/seed/security/800/600',
+      specs: 'CCTV, Alarms, Monitoring',
+      description: 'Comprehensive security systems for residential and commercial properties.',
+      brands: ['Hikvision', 'Dahua', 'Axis Communications'],
+      applications: ['Office Buildings', 'Warehouses', 'Retail', 'Homes'],
+      link: '/products/security'
     },
     {
-      title: 'Pump Station VFDs',
-      location: 'Ruiru, Kiambu',
-      image: '/images/projects/project-commercial.jpg',
-      year: '2023',
-      scope: '8x 200kW VFDs',
-      category: 'vfd',
-      link: '/projects/ruiru-water'
+      icon: Cable,
+      name: 'Structured Cabling',
+      image: 'https://picsum.photos/seed/cabling/800/600',
+      specs: 'Cat6, Fiber, Networks',
+      description: 'Professional structured cabling for data and voice networks.',
+      brands: ['CommScope', 'Belden', 'Siemon'],
+      applications: ['Corporate Networks', 'Data Centers', 'Educational', 'Healthcare'],
+      link: '/products/cabling'
     }
   ];
 
-  const filters = [
-    { id: 'all', label: 'All Projects' },
-    { id: 'switchgear', label: 'Switchgear' },
-    { id: 'vfd', label: 'VFD' },
-    { id: 'distribution', label: 'Distribution' },
-    { id: 'control', label: 'Control' }
-  ];
-
-  const filteredProjects = filter === 'all' 
-    ? projects 
-    : projects.filter(p => p.category === filter);
-
   return (
-    <section id="projects" className="py-20 bg-gray-50">
+    <section id="products" className="py-20 bg-white">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-[#006D77] font-semibold text-sm uppercase tracking-wider inline-block bg-[#006D77]/10 px-4 py-1.5 rounded-full">
-            Recent Work
+            Our Products
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-4">
-            Panel Building & Installation Projects
+            Quality Electrical Solutions
           </h2>
           <p className="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">
-            Delivering MV/LV switchgear, VFD installations, and distribution boards across Kenya.
+            Premium products from leading manufacturers for all your electrical needs.
           </p>
         </div>
 
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-2 mb-10">
-          {filters.map((f) => (
-            <button
-              key={f.id}
-              onClick={() => setFilter(f.id)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                filter === f.id
-                  ? 'bg-[#006D77] text-white shadow-md'
-                  : 'bg-white text-gray-600 hover:bg-gray-100'
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-
+        {/* Products Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project, idx) => (
-            <div key={idx} className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all hover:-translate-y-2">
-              <div className="h-64 overflow-hidden relative">
-                <img 
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  onError={(e) => {
-                    e.target.src = `https://picsum.photos/seed/project${idx}/800/600`;
-                  }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-                
-                <div className="absolute top-3 right-3 bg-[#006D77] text-white px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5">
-                  <Calendar size={12} />
-                  {project.year}
-                </div>
-                
-                <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
-                  <div className="flex items-center text-xs text-gray-300 mb-1.5">
-                    <MapPin size={14} className="mr-1.5" />
-                    {project.location}
+          {products.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={idx}
+                to={item.link}
+                className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all hover:-translate-y-2 border border-gray-100"
+              >
+                <div className="h-52 overflow-hidden relative">
+                  <img 
+                    src={item.image}
+                    alt={item.name}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    onError={(e) => {
+                      e.target.src = `https://picsum.photos/seed/product${idx}/800/600`;
+                    }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                  <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm p-2.5 rounded-xl">
+                    <Icon className="w-5 h-5 text-[#006D77]" />
                   </div>
-                  <h3 className="text-lg font-bold mb-1">{project.title}</h3>
-                  <p className="text-sm text-gray-300 mb-3">{project.scope}</p>
-                  <a 
-                    href={project.link} 
-                    className="inline-flex items-center text-sm font-medium text-white bg-[#006D77] px-4 py-2 rounded-full hover:bg-[#00555C] transition-colors"
-                  >
-                    View Case Study 
-                    <ChevronRight size={14} className="ml-1.5" />
-                  </a>
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <span className="text-white/80 text-xs block mb-1">{item.specs}</span>
+                    <span className="text-white font-bold text-lg block">{item.name}</span>
+                  </div>
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center mt-10">
-          <a 
-            href="/projects" 
-            className="inline-block border-2 border-[#006D77] text-[#006D77] px-6 py-3 rounded-full font-semibold hover:bg-[#006D77] hover:text-white transition-all"
-          >
-            View All Projects
-          </a>
+                <div className="p-4">
+                  <p className="text-gray-600 text-sm mb-3">{item.description}</p>
+                  <div className="flex flex-wrap gap-1 mb-3">
+                    {item.brands.slice(0, 3).map((brand, i) => (
+                      <span key={i} className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
+                        {brand}
+                      </span>
+                    ))}
+                    {item.brands.length > 3 && (
+                      <span className="text-xs text-gray-400">+{item.brands.length - 3}</span>
+                    )}
+                  </div>
+                  <span className="inline-block text-[#006D77] font-medium text-sm group-hover:gap-1 transition-all">
+                    View Details →
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 };
 
-export default Projects;
+export default Products;

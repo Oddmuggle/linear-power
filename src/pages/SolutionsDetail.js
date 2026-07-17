@@ -29,21 +29,21 @@ const SolutionsDetail = () => {
     },
     'solar': {
       title: 'Solar Energy',
-      description: 'PV systems, storage, and hybrid solar solutions.',
+      description: 'Residential, commercial, and industrial solar solutions.',
       specs: '1kW - 1MW+, Grid-Tied, Off-Grid, Hybrid',
       image: '/images/solutions/solar-installation.jpg',
-      details: 'End-to-end solar solutions from design to commissioning. Grid-tied, off-grid, and hybrid solar systems with high-efficiency PV panels, advanced battery storage, and smart monitoring.',
+      details: 'End-to-end solar solutions from design to commissioning. Grid-tied, off-grid, and hybrid solar systems with high-efficiency PV panels, advanced battery storage, and smart monitoring for residential, commercial, and industrial applications.',
       features: ['PV System Design', 'Battery Storage', 'Hybrid Systems', 'Smart Monitoring', 'Maintenance'],
       applications: ['Residential', 'Commercial', 'Industrial', 'Remote Communities', 'Agriculture'],
       brands: ['Jinko Solar', 'Canadian Solar', 'Trina Solar', 'Schneider Electric']
     },
     'digital-energy': {
       title: 'Digital Energy',
-      description: 'Smart monitoring, PME meters, and energy analytics.',
-      specs: 'Smart Monitoring, PME, IoT, Analytics',
+      description: 'Smart monitoring, power quality meters, and analytics.',
+      specs: 'Smart Monitoring, Power Quality, IoT, Analytics',
       image: '/images/solutions/digital-energy.jpg',
-      details: 'Smart energy management solutions including Power Monitoring Equipment (PME), energy analytics, and IoT-enabled systems. Real-time data and actionable insights for better decision-making and energy savings.',
-      features: ['PME Meters', 'Energy Monitoring', 'Data Analytics', 'IoT Integration', 'Energy Optimization'],
+      details: 'Smart energy management solutions including Power Quality Meters, energy analytics, and IoT-enabled systems. Real-time data and actionable insights for better decision-making and energy savings.',
+      features: ['Power Quality Meters', 'Energy Monitoring', 'Data Analytics', 'IoT Integration', 'Energy Optimization'],
       applications: ['Commercial Buildings', 'Data Centers', 'Utilities', 'Hospitals', 'Educational Institutions'],
       brands: ['Schneider Electric', 'Siemens', 'ABB', 'Eaton']
     },
@@ -56,6 +56,16 @@ const SolutionsDetail = () => {
       features: ['PLC Programming', 'SCADA Systems', 'Process Control', 'HMI Development', 'System Integration'],
       applications: ['Manufacturing', 'Water Treatment', 'Oil & Gas', 'Food Processing', 'Pharmaceuticals'],
       brands: ['Siemens', 'Schneider Electric', 'ABB', 'Rockwell Automation']
+    },
+    'backup-power': {
+      title: 'Backup Power',
+      description: 'UPS, Generators, ATS, and Battery Storage for critical loads.',
+      specs: 'UPS, Generators, ATS, Battery Storage',
+      image: '/images/solutions/backup-power.jpg',
+      details: 'Complete backup power solutions including Uninterruptible Power Supplies (UPS), diesel/gas generators, Automatic Transfer Switches (ATS), and battery storage systems. Ensuring power continuity for critical loads in data centers, hospitals, industrial plants, and commercial buildings.',
+      features: ['UPS Systems', 'Generator Supply & Installation', 'ATS Integration', 'Battery Storage', 'Load Management'],
+      applications: ['Data Centers', 'Hospitals', 'Industrial Plants', 'Commercial Buildings', 'Critical Infrastructure'],
+      brands: ['Schneider Electric', 'Cummins', 'Caterpillar', 'Siemens', 'Eaton']
     }
   };
 
@@ -76,7 +86,6 @@ const SolutionsDetail = () => {
 
   return (
     <div className="pt-16">
-      {/* Hero - Tighter */}
       <section className="py-10 bg-gradient-to-r from-[#006D77] to-[#008B8B] text-white">
         <div className="container mx-auto px-4 md:px-6">
           <Link to="/solutions" className="inline-flex items-center text-white/80 hover:text-white text-sm mb-3 transition-colors">
@@ -95,7 +104,6 @@ const SolutionsDetail = () => {
         </div>
       </section>
 
-      {/* Content - Tighter */}
       <section className="py-8">
         <div className="container mx-auto px-4 md:px-6 max-w-4xl">
           <div className="grid md:grid-cols-2 gap-6 mb-6">

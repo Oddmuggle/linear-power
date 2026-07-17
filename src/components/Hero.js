@@ -7,13 +7,13 @@ const Hero = () => {
 
   const slides = [
     {
-      title: 'Experts in Panel Building',
-      subtitle: 'Specialists in MV/LV switchgear, VFDs, and distribution boards',
+      title: 'Specialists in MV/LV Switchgears',
+      subtitle: 'Motor Control Centers, Power Distribution Boards and Turnkey Solutions',
       image: '/images/hero/hero-slide-1.jpg',
     },
     {
-      title: 'Powering Industrial Growth',
-      subtitle: 'Complete electrical installations and site solutions across Kenya',
+      title: 'Renewable Energy',
+      subtitle: 'Powering Africa with reliable and sustainable power',
       image: '/images/hero/hero-slide-2.jpg',
     }
   ];
@@ -91,7 +91,6 @@ const Hero = () => {
             </Link>
           </div>
 
-          {/* Dots */}
           <div className="flex gap-3 mt-8">
             {slides.map((_, index) => (
               <button
@@ -107,7 +106,6 @@ const Hero = () => {
             ))}
           </div>
 
-          {/* Stats */}
           <div className="flex flex-wrap gap-8 mt-10">
             <div>
               <div className="text-2xl font-bold text-white">25+</div>

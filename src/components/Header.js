@@ -12,7 +12,8 @@ const Header = ({ scrolled }) => {
     { name: 'MV Systems', path: '/solutions/mv' },
     { name: 'Solar Energy', path: '/solutions/solar' },
     { name: 'Digital Energy', path: '/solutions/digital-energy' },
-    { name: 'Industrial Automation', path: '/solutions/automation' }
+    { name: 'Industrial Automation', path: '/solutions/automation' },
+    { name: 'Backup Power', path: '/solutions/backup-power' }
   ];
 
   const productsDropdown = [
@@ -48,34 +49,30 @@ const Header = ({ scrolled }) => {
     }, 300);
   };
 
-  const handleDropdownClick = (name) => {
-    setOpenDropdown(openDropdown === name ? null : name);
-  };
-
   return (
     <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${
       scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg py-2' : 'bg-white py-3'
     }`}>
       <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-        {/* Logo */}
+        {/* Logo - BIGGER */}
         <Link to="/" className="flex items-center">
           <img 
             src="/images/logo/logo-header.png" 
             alt="Linear Power Systems Ltd" 
-            className="h-14 md:h-20 w-auto object-contain"
+            className="h-16 md:h-28 w-auto object-contain"
             onError={(e) => {
               e.target.onerror = null;
               e.target.style.display = 'none';
               const parent = e.target.parentElement;
               const fallback = document.createElement('div');
-              fallback.className = 'w-16 h-16 md:w-20 md:h-20 bg-[#006D77] rounded-2xl flex items-center justify-center shadow-lg';
-              fallback.innerHTML = '<span class="text-white font-extrabold text-2xl md:text-3xl">LPS</span>';
+              fallback.className = 'w-16 h-16 md:w-28 md:h-28 bg-[#006D77] rounded-2xl flex items-center justify-center shadow-lg';
+              fallback.innerHTML = '<span class="text-white font-extrabold text-2xl md:text-4xl">LPS</span>';
               parent.appendChild(fallback);
             }}
           />
         </Link>
 
-        {/* Desktop Navigation - Clean Fonts */}
+        {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-6">
           <Link to="/" className="text-gray-700 hover:text-[#006D77] font-medium transition-colors text-sm">
             Home
@@ -85,19 +82,19 @@ const Header = ({ scrolled }) => {
             About
           </Link>
 
-          {/* Solutions Dropdown - Hover */}
+          {/* Solutions Dropdown */}
           <div 
             className="relative"
             onMouseEnter={() => handleMouseEnter('solutions')}
             onMouseLeave={handleMouseLeave}
           >
-            <button 
-              onClick={() => handleDropdownClick('solutions')}
+            <Link 
+              to="/solutions"
               className="text-gray-700 hover:text-[#006D77] font-medium transition-colors text-sm flex items-center gap-1"
             >
               Solutions
               <ChevronDown size={14} className={`transition-transform ${openDropdown === 'solutions' ? 'rotate-180' : ''}`} />
-            </button>
+            </Link>
             {openDropdown === 'solutions' && (
               <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-100 overflow-hidden">
                 {solutionsDropdown.map((item) => (
@@ -113,19 +110,19 @@ const Header = ({ scrolled }) => {
             )}
           </div>
 
-          {/* Products Dropdown - Hover */}
+          {/* Products Dropdown */}
           <div 
             className="relative"
             onMouseEnter={() => handleMouseEnter('products')}
             onMouseLeave={handleMouseLeave}
           >
-            <button 
-              onClick={() => handleDropdownClick('products')}
+            <Link 
+              to="/products"
               className="text-gray-700 hover:text-[#006D77] font-medium transition-colors text-sm flex items-center gap-1"
             >
               Products
               <ChevronDown size={14} className={`transition-transform ${openDropdown === 'products' ? 'rotate-180' : ''}`} />
-            </button>
+            </Link>
             {openDropdown === 'products' && (
               <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-100 overflow-hidden">
                 {productsDropdown.map((item) => (

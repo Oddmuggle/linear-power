@@ -3,12 +3,13 @@ import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Youtube } from 'lucid
 import { Link } from 'react-router-dom';
 
 const Footer = () => {
-  const businessUnits = [
+  const solutionsLinks = [
     { name: 'LV Systems', path: '/solutions/lv' },
     { name: 'MV Systems', path: '/solutions/mv' },
     { name: 'Solar Energy', path: '/solutions/solar' },
     { name: 'Digital Energy', path: '/solutions/digital-energy' },
-    { name: 'Industrial Automation', path: '/solutions/automation' }
+    { name: 'Industrial Automation', path: '/solutions/automation' },
+    { name: 'Backup Power', path: '/solutions/backup-power' }
   ];
 
   const productLinks = [
@@ -18,6 +19,13 @@ const Footer = () => {
     { name: 'Access Control', path: '/products/access-control' },
     { name: 'Security Systems', path: '/products/security' },
     { name: 'Structured Cabling', path: '/products/cabling' }
+  ];
+
+  const quickLinks = [
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+    { name: 'Projects', path: '/projects' },
+    { name: 'Contact', path: '/contact' }
   ];
 
   const socialLinks = [
@@ -30,9 +38,9 @@ const Footer = () => {
   return (
     <footer className="bg-gray-900 text-gray-300 py-8">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-6 border-b border-gray-800">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 pb-6 border-b border-gray-800">
           {/* Company */}
-          <div>
+          <div className="md:col-span-1">
             <Link to="/" className="inline-block">
               <img 
                 src="/images/logo/logo-footer.png" 
@@ -49,7 +57,7 @@ const Footer = () => {
                 }}
               />
             </Link>
-            <p className="text-xs text-gray-400 mt-3 max-w-xs leading-relaxed">
+            <p className="text-xs text-gray-400 mt-2 max-w-xs leading-relaxed">
               Engineering electrical excellence for reliable power systems across Kenya and East Africa.
             </p>
             <div className="flex gap-2 mt-3">
@@ -69,11 +77,25 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Business Units */}
+                    {/* Quick Links */}
           <div>
-            <h4 className="text-white font-semibold text-sm mb-3">Business Units</h4>
+            <h4 className="text-white font-semibold text-sm mb-3">Quick Links</h4>
             <ul className="space-y-1.5">
-              {businessUnits.map((item) => (
+              {quickLinks.map((link) => (
+                <li key={link.name}>
+                  <Link to={link.path} className="text-xs text-gray-400 hover:text-white transition-colors">
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Solutions */}
+          <div>
+            <h4 className="text-white font-semibold text-sm mb-3">Solutions</h4>
+            <ul className="space-y-1.5">
+              {solutionsLinks.map((item) => (
                 <li key={item.name}>
                   <Link to={item.path} className="text-xs text-gray-400 hover:text-white transition-colors">
                     {item.name}
@@ -121,7 +143,6 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Bar - Thinner */}
         <div className="pt-4 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500">
           <p>&copy; {new Date().getFullYear()} Linear Power Systems Ltd.</p>
           <a href="https://linearpowersystems.co.ke" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors mt-1 sm:mt-0">

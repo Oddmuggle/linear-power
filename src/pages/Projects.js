@@ -8,95 +8,93 @@ const Projects = () => {
 
   const projects = [
     {
-      id: 'automatic-generator-scheduler',
-      title: 'Automatic Generator Scheduler',
-      location: 'Nyeri Golf, Safaricom Data Center',
-      image: '/images/projects/automatic-generator-scheduler.jpg',
-      year: '2025',
-      scope: 'Generator Automation & Control',
-      category: 'automation',
-      link: '/projects/automatic-generator-scheduler'
-    },
-    {
-      id: 'mv-switchgear-nairobi',
+      id: 'mv-switchgear-installation',
       title: 'MV Switchgear Installation',
-      location: 'Nairobi Industrial Area',
+      location: 'Nairobi, Kenya',
       image: '/images/projects/mv-switchgear-nairobi.jpg',
       year: '2025',
-      scope: '11kV Switchgear, 10 Panels',
+      scope: '11kV Switchgear with Ring Main Unit',
       category: 'switchgear',
-      link: '/projects/mv-switchgear-nairobi'
+      link: '/projects/mv-switchgear-installation'
     },
     {
-      id: 'vfd-retrofit-nairobi',
-      title: 'VFD Retrofit Project',
+      id: 'supply-distribution-board',
+      title: 'Supply of Distribution Board',
       location: 'Nairobi Industrial Area',
-      image: '/images/projects/vfd-retrofit-nairobi.jpg',
-      year: '2025',
-      scope: '250kW VFDs, MCC Upgrade',
-      category: 'vfd',
-      link: '/projects/vfd-retrofit-nairobi'
-    },
-    {
-      id: 'db-manufacturing-nairobi',
-      title: 'Distribution Board Manufacturing',
-      location: 'Nairobi Export Zone',
       image: '/images/projects/db-manufacturing-nairobi.jpg',
-      year: '2026',
-      scope: '50 Distribution Boards',
+      year: '2025',
+      scope: 'Custom Distribution Boards',
       category: 'distribution',
-      link: '/projects/db-manufacturing-nairobi'
+      link: '/projects/supply-distribution-board'
     },
     {
-      id: 'control-panel-nairobi',
-      title: 'Control Panel Building',
+      id: 'control-panel-installation',
+      title: 'Installation of Control Panel',
       location: 'Industrial Area, Nairobi',
       image: '/images/projects/control-panel-nairobi.jpg',
       year: '2025',
-      scope: 'Automation Panels, PLC Integration',
+      scope: 'Automation Control Panels',
       category: 'control',
-      link: '/projects/control-panel-nairobi'
+      link: '/projects/control-panel-installation'
     },
     {
-      id: 'lv-switchboard-nairobi',
+      id: 'pv-grid-tie-solar',
+      title: 'PV Grid Tie Solar Installation',
+      location: 'Nakuru, Kenya',
+      image: '/images/projects/commercial-solar-nakuru.jpg',
+      year: '2026',
+      scope: 'Grid-Tied Solar System with Combiner Boards',
+      category: 'solar',
+      link: '/projects/pv-grid-tie-solar'
+    },
+    {
+      id: 'solar-combiner-board',
+      title: 'Solar Combiner Board',
+      location: 'Nairobi, Kenya',
+      image: '/images/projects/solar-combiner-board.jpg',
+      year: '2025',
+      scope: 'Solar PV Combiner & Distribution',
+      category: 'solar',
+      link: '/projects/solar-combiner-board'
+    },
+    {
+      id: 'lv-main-switchboard',
       title: 'LV Main Switchboard',
       location: 'Westlands, Nairobi',
       image: '/images/projects/lv-switchboard-nairobi.jpg',
       year: '2026',
-      scope: '5000A Main Switchboard',
+      scope: '1600A LV Main Switchboard',
       category: 'switchgear',
-      link: '/projects/lv-switchboard-nairobi'
+      link: '/projects/lv-main-switchboard'
     },
     {
-      id: 'pump-station-vfd-nairobi',
-      title: 'Pump Station VFDs',
-      location: 'Nairobi Water Works',
-      image: '/images/projects/pump-station-vfd-nairobi.jpg',
+      id: 'lv-distribution',
+      title: 'LV Distribution System',
+      location: 'Nairobi, Kenya',
+      image: '/images/projects/lv-distribution.jpg',
       year: '2025',
-      scope: '8x 200kW VFDs',
-      category: 'vfd',
-      link: '/projects/pump-station-vfd-nairobi'
+      scope: 'Complete LV Distribution Network',
+      category: 'distribution',
+      link: '/projects/lv-distribution'
     },
     {
-      id: 'commercial-solar-nakuru',
-      title: 'Commercial Solar Installation',
-      location: 'Nakuru, Kenya',
-      image: '/images/projects/commercial-solar-nakuru.jpg',
+      id: 'ring-main-unit',
+      title: 'Ring Main Unit Installation',
+      location: 'Nairobi, Kenya',
+      image: '/images/projects/ring-main-unit.jpg',
       year: '2026',
-      scope: '500kW Grid-Tied System',
-      category: 'solar',
-      link: '/projects/commercial-solar-nakuru'
+      scope: 'RMU Switchgear Installation',
+      category: 'switchgear',
+      link: '/projects/ring-main-unit'
     }
   ];
 
   const filters = [
-    { id: 'all', label: 'All' },
+    { id: 'all', label: 'All Projects' },
     { id: 'switchgear', label: 'Switchgear' },
-    { id: 'vfd', label: 'VFD' },
     { id: 'distribution', label: 'Distribution' },
     { id: 'control', label: 'Control' },
-    { id: 'solar', label: 'Solar' },
-    { id: 'automation', label: 'Automation' }
+    { id: 'solar', label: 'Solar' }
   ];
 
   const filteredProjects = filter === 'all' 
@@ -104,27 +102,26 @@ const Projects = () => {
     : projects.filter(p => p.category === filter);
 
   return (
-    <div className="pt-16">
-      {/* Hero - Tighter */}
-      <section className="py-10 bg-gradient-to-r from-[#006D77] to-[#008B8B] text-white">
+    <div className="pt-20">
+      <section className="relative py-16 bg-gradient-to-r from-[#006D77] to-[#008B8B] text-white">
         <div className="container mx-auto px-4 md:px-6 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold">Our Projects</h1>
-          <p className="text-sm text-white/80 mt-1">Delivering electrical solutions across Kenya since 2025</p>
+          <h1 className="text-4xl md:text-5xl font-bold">Our Projects</h1>
+          <p className="text-lg text-white/80 mt-2 max-w-2xl mx-auto">
+            Delivering electrical solutions across Kenya since 2025
+          </p>
         </div>
       </section>
 
-      {/* Projects - Tighter */}
-      <section className="py-8 bg-gray-50">
+      <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4 md:px-6">
-          {/* Filters */}
-          <div className="flex flex-wrap justify-center gap-1.5 mb-6">
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
             {filters.map((f) => (
               <button
                 key={f.id}
                 onClick={() => setFilter(f.id)}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   filter === f.id
-                    ? 'bg-[#006D77] text-white shadow'
+                    ? 'bg-[#006D77] text-white shadow-md'
                     : 'bg-white text-gray-600 hover:bg-gray-100'
                 }`}
               >
@@ -133,14 +130,14 @@ const Projects = () => {
             ))}
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProjects.map((project) => (
               <Link 
                 key={project.id} 
                 to={project.link}
-                className="group bg-white rounded-lg overflow-hidden shadow hover:shadow-md transition-all"
+                className="group bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all hover:-translate-y-1"
               >
-                <div className="h-48 overflow-hidden relative">
+                <div className="h-56 overflow-hidden relative">
                   <img 
                     src={project.image}
                     alt={project.title}
@@ -151,18 +148,18 @@ const Projects = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
                   
-                  <div className="absolute top-2 right-2 bg-[#006D77] text-white px-2 py-0.5 rounded-full text-[10px]">
-                    <Calendar size={10} className="inline mr-1" />
+                  <div className="absolute top-3 right-3 bg-[#006D77] text-white px-2 py-1 rounded-full text-xs">
+                    <Calendar size={12} className="inline mr-1" />
                     {project.year}
                   </div>
                   
-                  <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
-                    <div className="flex items-center text-[10px] text-gray-300 mb-0.5">
-                      <MapPin size={10} className="mr-1" />
+                  <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
+                    <div className="flex items-center text-xs text-gray-300 mb-1">
+                      <MapPin size={12} className="mr-1" />
                       {project.location}
                     </div>
-                    <h3 className="font-bold text-sm">{project.title}</h3>
-                    <p className="text-[10px] text-gray-300">{project.scope}</p>
+                    <h3 className="font-bold text-base">{project.title}</h3>
+                    <p className="text-xs text-gray-300">{project.scope}</p>
                   </div>
                 </div>
               </Link>

@@ -1,19 +1,16 @@
+// pages/Home.js
 import React from 'react';
 import Hero from '../components/Hero';
-import BrandsCarousel from '../components/BrandsCarousel';
 import Solutions from '../components/Solutions';
-import Products from '../components/Products';
-import Projects from '../pages/Projects';
+import BrandsCarousel from '../components/BrandsCarousel';
 import CTA from '../components/CTA';
 
 const Home = () => {
   return (
     <>
       <Hero />
-      <BrandsCarousel />
       <Solutions />
-      <Products />
-      <Projects />
+      <BrandsCarousel />
       <CTA />
     </>
   );

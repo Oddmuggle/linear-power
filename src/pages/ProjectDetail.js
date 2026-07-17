@@ -6,88 +6,97 @@ const ProjectDetail = () => {
   const { slug } = useParams();
 
   const projectData = {
-    'automatic-generator-scheduler': {
-      title: 'Automatic Generator Scheduler',
-      location: 'Nyeri Golf, Safaricom Data Center',
-      year: '2025',
-      scope: 'Generator Automation & Control',
-      description: 'Complete generator automation and scheduling system for critical data center operations.',
-      challenges: 'Complex scheduling requirements, integration with existing infrastructure, 24/7 uptime requirement',
-      solutions: 'Custom PLC programming, redundant control system, seamless integration with building management',
-      results: '100% automated generator scheduling, reduced fuel consumption, improved reliability'
-    },
-    'mv-switchgear-nairobi': {
+    'mv-switchgear-installation': {
       title: 'MV Switchgear Installation',
+      location: 'Nairobi, Kenya',
+      year: '2025',
+      scope: '11kV Switchgear with Ring Main Unit',
+      image: '/images/projects/mv-switchgear-nairobi.jpg',
+      description: 'Complete installation of medium voltage switchgear with Ring Main Unit (RMU) for a large industrial facility in Nairobi. The project involved supplying, installing, and commissioning 11kV switchgear panels with advanced protection systems.',
+      challenges: 'Limited space in existing electrical room, tight timeline of 4 weeks, complex integration with existing infrastructure, and stringent safety requirements.',
+      solutions: 'Custom compact switchgear design, efficient project management with phased installation, seamless integration with existing systems, and comprehensive safety protocols.',
+      results: 'System operational within 3.5 weeks, 99.9% reliability achieved, improved power distribution, and enhanced safety features.'
+    },
+    'supply-distribution-board': {
+      title: 'Supply of Distribution Board',
       location: 'Nairobi Industrial Area',
       year: '2025',
-      scope: '11kV Switchgear, 10 Panels',
-      description: 'Complete installation of medium voltage switchgear for a large industrial facility in Nairobi.',
-      challenges: 'Limited space, tight timeline, complex integration with existing systems',
-      solutions: 'Custom compact design, efficient project management, seamless integration with existing infrastructure',
-      results: 'System operational within 4 weeks, 99.9% reliability achieved'
+      scope: 'Custom Distribution Boards',
+      image: '/images/projects/db-manufacturing-nairobi.jpg',
+      description: 'Design, manufacture, and supply of 50 custom distribution boards for a new industrial facility in Nairobi. Each board was customized to meet specific load requirements and safety standards.',
+      challenges: 'High volume production, strict quality standards, tight delivery schedule of 6 weeks, and varying specifications for different sections of the facility.',
+      solutions: 'Streamlined production process with quality control checkpoints, efficient logistics planning, and modular design approach for flexibility.',
+      results: '100% on-time delivery, zero defects reported, client satisfaction, and successful integration with existing electrical infrastructure.'
     },
-    'vfd-retrofit-nairobi': {
-      title: 'VFD Retrofit Project',
-      location: 'Nairobi Industrial Area',
-      year: '2025',
-      scope: '250kW VFDs, MCC Upgrade',
-      description: 'Retrofit of existing motor control systems with modern VFD technology for energy savings.',
-      challenges: 'Legacy system integration, production downtime minimization',
-      solutions: 'Phased installation approach, custom programming, operator training',
-      results: '30% energy savings, improved motor control, reduced maintenance'
-    },
-    'db-manufacturing-nairobi': {
-      title: 'Distribution Board Manufacturing',
-      location: 'Nairobi Export Zone',
-      year: '2026',
-      scope: '50 Distribution Boards',
-      description: 'Design and manufacture of 50 custom distribution boards for a new export zone facility.',
-      challenges: 'High volume, strict quality standards, tight delivery schedule',
-      solutions: 'Streamlined production process, quality control systems, efficient logistics',
-      results: '100% on-time delivery, zero defects, client satisfaction'
-    },
-    'control-panel-nairobi': {
-      title: 'Control Panel Building',
+    'control-panel-installation': {
+      title: 'Installation of Control Panel',
       location: 'Industrial Area, Nairobi',
       year: '2025',
-      scope: 'Automation Panels, PLC Integration',
-      description: 'Custom control panels with PLC integration for industrial automation.',
-      challenges: 'Complex automation requirements, integration with multiple systems',
-      solutions: 'Custom programming, modular design, thorough testing',
-      results: 'Fully automated system, reduced operator intervention, increased productivity'
+      scope: 'Automation Control Panels',
+      image: '/images/projects/control-panel-nairobi.jpg',
+      description: 'Installation of custom automation control panels with PLC integration for a manufacturing plant in Nairobi. The control panels manage complex industrial processes with precision and reliability.',
+      challenges: 'Complex automation requirements, integration with multiple existing systems, and minimal production downtime during installation.',
+      solutions: 'Custom PLC programming, modular panel design, thorough testing before installation, and phased implementation to minimize disruption.',
+      results: 'Fully automated system with 30% increase in productivity, reduced operator intervention, improved quality control, and enhanced safety features.'
     },
-    'lv-switchboard-nairobi': {
+    'pv-grid-tie-solar': {
+      title: 'PV Grid Tie Solar Installation',
+      location: 'Nakuru, Kenya',
+      year: '2026',
+      scope: 'Grid-Tied Solar System with Combiner Boards',
+      image: '/images/projects/commercial-solar-nakuru.jpg',
+      description: 'Installation of a 500kW grid-tied solar PV system with solar combiner boards for a commercial facility in Nakuru. The system generates clean energy and reduces electricity costs significantly.',
+      challenges: 'Large-scale installation, grid integration requirements, minimal disruption to ongoing operations, and compliance with utility regulations.',
+      solutions: 'Phased installation approach, advanced grid-tied inverters, professional project management, and comprehensive testing before grid connection.',
+      results: '60% reduction in electricity costs, clean energy generation, rapid ROI within 3 years, and successful grid integration.'
+    },
+    'solar-combiner-board': {
+      title: 'Solar Combiner Board',
+      location: 'Nairobi, Kenya',
+      year: '2025',
+      scope: 'Solar PV Combiner & Distribution',
+      image: '/images/projects/solar-combiner-board.jpg',
+      description: 'Design and installation of solar combiner boards for a large-scale solar PV system in Nairobi. The combiner boards consolidate multiple PV strings for efficient power distribution.',
+      challenges: 'High DC voltage requirements, proper cable management, safety compliance, and integration with existing solar infrastructure.',
+      solutions: 'Custom combiner board design, high-quality components, professional installation, and comprehensive testing.',
+      results: 'Efficient solar power distribution, improved system monitoring, enhanced safety features, and successful project completion.'
+    },
+    'lv-main-switchboard': {
       title: 'LV Main Switchboard',
       location: 'Westlands, Nairobi',
       year: '2026',
-      scope: '5000A Main Switchboard',
-      description: 'Installation of a 5000A main switchboard for a commercial building in Westlands.',
-      challenges: 'Space constraints, high power requirements, safety compliance',
-      solutions: 'Compact design, advanced protection systems, safety certifications',
-      results: 'Reliable power distribution, improved safety, client satisfaction'
+      scope: '1600A LV Main Switchboard',
+      image: '/images/projects/lv-switchboard-nairobi.jpg',
+      description: 'Installation of a 1600A low voltage main switchboard for a commercial building in Westlands, Nairobi. The switchboard distributes power to multiple floors and critical systems.',
+      challenges: 'Space constraints in the electrical room, high power requirements, safety compliance, and integration with existing electrical systems.',
+      solutions: 'Compact switchboard design, advanced protection systems, safety certifications, and professional installation.',
+      results: 'Reliable power distribution, improved safety, client satisfaction, and successful building handover.'
     },
-    'pump-station-vfd-nairobi': {
-      title: 'Pump Station VFDs',
-      location: 'Nairobi Water Works',
+    'lv-distribution': {
+      title: 'LV Distribution System',
+      location: 'Nairobi, Kenya',
       year: '2025',
-      scope: '8x 200kW VFDs',
-      description: 'Installation of 8 variable frequency drives for a water pump station.',
-      challenges: 'Harsh environment, continuous operation requirement, efficiency optimization',
-      solutions: 'Robust VFD selection, protective enclosures, advanced control algorithms',
-      results: '40% energy savings, improved water pressure, reliable operation'
+      scope: 'Complete LV Distribution Network',
+      image: '/images/projects/lv-distribution.jpg',
+      description: 'Design and installation of a complete low voltage distribution network for an industrial park in Nairobi. The system includes distribution boards, cabling, and protection systems.',
+      challenges: 'Large-scale distribution network, coordination with multiple stakeholders, and compliance with industry standards.',
+      solutions: 'Comprehensive design, professional installation, quality control, and thorough testing.',
+      results: 'Efficient power distribution, reduced losses, improved reliability, and client satisfaction.'
     },
-    'commercial-solar-nakuru': {
-      title: 'Commercial Solar Installation',
-      location: 'Nakuru, Kenya',
+    'ring-main-unit': {
+      title: 'Ring Main Unit Installation',
+      location: 'Nairobi, Kenya',
       year: '2026',
-      scope: '500kW Grid-Tied System',
-      description: 'Installation of a 500kW grid-tied solar system for a commercial facility in Nakuru.',
-      challenges: 'Large scale installation, grid integration, minimal disruption to operations',
-      solutions: 'Phased installation, advanced grid-tied inverters, professional project management',
-      results: '60% reduction in electricity costs, clean energy generation, rapid ROI'
+      scope: 'RMU Switchgear Installation',
+      image: '/images/projects/ring-main-unit.jpg',
+      description: 'Installation of a Ring Main Unit (RMU) for improved power distribution reliability in a commercial complex in Nairobi. The RMU provides enhanced protection and switching capabilities.',
+      challenges: 'Integration with existing MV network, space constraints, and safety requirements.',
+      solutions: 'Custom RMU design, professional installation, comprehensive testing, and safety certifications.',
+      results: 'Improved power distribution reliability, enhanced safety, reduced downtime, and client satisfaction.'
     }
   };
 
+  // Use a default project if slug not found
   const project = projectData[slug];
 
   if (!project) {
@@ -95,7 +104,7 @@ const ProjectDetail = () => {
       <div className="pt-20 min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-900">Project not found</h1>
-          <Link to="/projects" className="text-[#006D77] hover:underline mt-2 inline-block">
+          <Link to="/projects" className="text-[#006D77] hover:underline mt-2 inline-block text-sm">
             ← Back to Projects
           </Link>
         </div>
@@ -105,7 +114,6 @@ const ProjectDetail = () => {
 
   return (
     <div className="pt-16">
-      {/* Hero - Tighter */}
       <section className="py-10 bg-gradient-to-r from-[#006D77] to-[#008B8B] text-white">
         <div className="container mx-auto px-4 md:px-6">
           <Link to="/projects" className="inline-flex items-center text-white/80 hover:text-white text-sm mb-3 transition-colors">
@@ -126,38 +134,47 @@ const ProjectDetail = () => {
         </div>
       </section>
 
-      {/* Content - Tighter */}
       <section className="py-8">
         <div className="container mx-auto px-4 md:px-6 max-w-4xl">
-          <div className="space-y-6">
+          <div className="grid md:grid-cols-2 gap-6 mb-6">
             <div>
-              <h2 className="text-xl font-bold text-gray-900 mb-2">Project Overview</h2>
-              <p className="text-gray-700 leading-relaxed">{project.description}</p>
+              <img 
+                src={project.image}
+                alt={project.title}
+                className="w-full h-64 object-cover rounded-lg shadow"
+                onError={(e) => {
+                  e.target.src = `https://picsum.photos/seed/${slug}/800/600`;
+                }}
+              />
+            </div>
+            <div>
+              <h2 className="text-lg font-bold text-gray-900 mb-2">Project Overview</h2>
+              <p className="text-gray-600 text-sm leading-relaxed">{project.description}</p>
               <p className="text-gray-600 text-sm mt-2 font-medium">Scope: {project.scope}</p>
             </div>
-            
-            <div className="grid md:grid-cols-3 gap-4">
-              <div className="bg-gray-50 rounded-lg p-5">
-                <h3 className="font-bold text-gray-900 text-sm mb-2">Challenge</h3>
-                <p className="text-gray-600 text-sm">{project.challenges}</p>
-              </div>
-              <div className="bg-gray-50 rounded-lg p-5">
-                <h3 className="font-bold text-gray-900 text-sm mb-2">Solution</h3>
-                <p className="text-gray-600 text-sm">{project.solutions}</p>
-              </div>
-              <div className="bg-gray-50 rounded-lg p-5">
-                <h3 className="font-bold text-gray-900 text-sm mb-2">Result</h3>
-                <p className="text-gray-600 text-sm">{project.results}</p>
-              </div>
-            </div>
+          </div>
 
-            <div className="bg-[#006D77]/5 rounded-xl p-6 text-center">
-              <h3 className="text-lg font-bold text-gray-900 mb-1">Need a Similar Project?</h3>
-              <p className="text-gray-600 text-sm mb-3">Let's discuss your electrical project needs</p>
-              <Link to="/contact" className="inline-block bg-[#006D77] text-white px-6 py-2 rounded-full font-semibold hover:bg-[#00555C] transition-all text-sm">
-                Contact Us
-              </Link>
+          <div className="grid md:grid-cols-3 gap-4 mb-6">
+            <div className="bg-gray-50 rounded-lg p-5">
+              <h3 className="font-bold text-gray-900 text-sm mb-2">Challenge</h3>
+              <p className="text-gray-600 text-sm">{project.challenges}</p>
             </div>
+            <div className="bg-gray-50 rounded-lg p-5">
+              <h3 className="font-bold text-gray-900 text-sm mb-2">Solution</h3>
+              <p className="text-gray-600 text-sm">{project.solutions}</p>
+            </div>
+            <div className="bg-gray-50 rounded-lg p-5">
+              <h3 className="font-bold text-gray-900 text-sm mb-2">Result</h3>
+              <p className="text-gray-600 text-sm">{project.results}</p>
+            </div>
+          </div>
+
+          <div className="bg-gradient-to-r from-[#006D77] to-[#008B8B] rounded-lg p-5 text-center text-white">
+            <h3 className="text-lg font-bold mb-1">Need a Similar Project?</h3>
+            <p className="text-white/80 text-sm mb-3">Let's discuss your electrical project needs</p>
+            <Link to="/contact" className="inline-block bg-white text-[#006D77] px-5 py-1.5 rounded-full font-semibold hover:bg-gray-100 transition-all text-sm">
+              Contact Us
+            </Link>
           </div>
         </div>
       </section>

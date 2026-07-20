@@ -1,6 +1,6 @@
 // pages/About.js
 import React from 'react';
-import { Award, Users, TrendingUp, Shield, CheckCircle, MapPin, Calendar } from 'lucide-react';
+import { Award, Users, TrendingUp, Shield, CheckCircle, MapPin } from 'lucide-react';
 
 const About = () => {
   const values = [
@@ -41,10 +41,6 @@ const About = () => {
             <span className="flex items-center gap-2">
               <MapPin size={18} />
               Nairobi, Kenya
-            </span>
-            <span className="flex items-center gap-2">
-              <Calendar size={18} />
-              Established 2025
             </span>
           </div>
         </div>
@@ -95,7 +91,7 @@ const About = () => {
           <div className="mt-12 bg-[#006D77]/5 rounded-2xl p-8 text-center border border-[#006D77]/10">
             <CheckCircle className="w-12 h-12 text-[#006D77] mx-auto mb-4" />
             <p className="text-lg text-gray-700 font-medium">
-              Established in 2025 — Delivering innovative electrical solutions across Kenya
+              Delivering innovative electrical solutions across Kenya
             </p>
           </div>
         </div>

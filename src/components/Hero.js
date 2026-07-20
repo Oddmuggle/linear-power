@@ -27,7 +27,6 @@ const Hero = () => {
 
   return (
     <section className="relative pt-20 min-h-[90vh] flex items-center overflow-hidden">
-      {/* Background Images */}
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -47,12 +46,11 @@ const Hero = () => {
         </div>
       ))}
 
-      {/* Content */}
       <div className="container mx-auto px-4 md:px-6 relative z-10 py-16">
         <div className="max-w-3xl">
           <div className="inline-flex items-center bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium mb-6">
             <MapPin size={16} className="mr-2" />
-            Nairobi, Kenya • Established 2025
+            Nairobi, Kenya
           </div>
           
           <div className="relative h-[160px] md:h-[180px]">

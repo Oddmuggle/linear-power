@@ -39,20 +39,20 @@ const Footer = () => {
     <footer className="bg-gray-900 text-gray-300 py-8">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-6 pb-6 border-b border-gray-800">
-          {/* Company */}
+          {/* Company with BIGGER Logo */}
           <div className="md:col-span-1">
             <Link to="/" className="inline-block">
               <img 
                 src="/images/logo/logo-footer.png" 
                 alt="Linear Power Systems Ltd" 
-                className="h-16 w-auto object-contain"
+                className="h-20 md:h-24 w-auto object-contain"
                 onError={(e) => {
                   e.target.onerror = null;
                   e.target.style.display = 'none';
                   const parent = e.target.parentElement;
                   const fallback = document.createElement('div');
-                  fallback.className = 'w-16 h-16 bg-[#006D77] rounded-xl flex items-center justify-center';
-                  fallback.innerHTML = '<span class="text-white font-extrabold text-xl">LPS</span>';
+                  fallback.className = 'w-20 h-20 md:w-24 md:h-24 bg-[#006D77] rounded-2xl flex items-center justify-center shadow-lg';
+                  fallback.innerHTML = '<span class="text-white font-extrabold text-2xl md:text-3xl">LPS</span>';
                   parent.appendChild(fallback);
                 }}
               />
@@ -77,7 +77,7 @@ const Footer = () => {
             </div>
           </div>
 
-                    {/* Quick Links */}
+          {/* Quick Links */}
           <div>
             <h4 className="text-white font-semibold text-sm mb-3">Quick Links</h4>
             <ul className="space-y-1.5">

@@ -51,22 +51,22 @@ const Header = ({ scrolled }) => {
 
   return (
     <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-      scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg py-2' : 'bg-white py-3'
+      scrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-2' : 'bg-white py-2.5'
     }`}>
       <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-        {/* Logo - BIGGER */}
-        <Link to="/" className="flex items-center">
+        {/* Logo - MAX SIZE for header width */}
+        <Link to="/" className="flex items-center flex-shrink-0">
           <img 
             src="/images/logo/logo-header.png" 
             alt="Linear Power Systems Ltd" 
-            className="h-16 md:h-28 w-auto object-contain"
+            className="h-14 md:h-20 w-auto object-contain"
             onError={(e) => {
               e.target.onerror = null;
               e.target.style.display = 'none';
               const parent = e.target.parentElement;
               const fallback = document.createElement('div');
-              fallback.className = 'w-16 h-16 md:w-28 md:h-28 bg-[#006D77] rounded-2xl flex items-center justify-center shadow-lg';
-              fallback.innerHTML = '<span class="text-white font-extrabold text-2xl md:text-4xl">LPS</span>';
+              fallback.className = 'w-14 h-14 md:w-20 md:h-20 bg-[#006D77] rounded-xl flex items-center justify-center shadow-md';
+              fallback.innerHTML = '<span class="text-white font-extrabold text-xl md:text-3xl">LPS</span>';
               parent.appendChild(fallback);
             }}
           />
@@ -144,20 +144,20 @@ const Header = ({ scrolled }) => {
 
           <Link
             to="/contact"
-            className="bg-[#006D77] text-white px-5 py-2 rounded-full hover:bg-[#00555C] transition-all shadow-sm hover:shadow-md text-sm font-medium flex items-center gap-2"
+            className="bg-[#006D77] text-white px-5 py-2 rounded-full hover:bg-[#00555C] transition-all shadow-sm hover:shadow-md text-sm font-medium flex items-center gap-1.5"
           >
-            <Phone size={16} />
+            <Phone size={14} />
             Contact
           </Link>
         </nav>
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
+          className="md:hidden p-1.5 hover:bg-gray-100 rounded-lg transition-colors"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Toggle menu"
         >
-          {isMenuOpen ? <X size={24} className="text-gray-700" /> : <Menu size={24} className="text-gray-700" />}
+          {isMenuOpen ? <X size={22} className="text-gray-700" /> : <Menu size={22} className="text-gray-700" />}
         </button>
       </div>
 
@@ -165,7 +165,7 @@ const Header = ({ scrolled }) => {
       <div className={`md:hidden transition-all duration-300 overflow-hidden ${
         isMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
       }`}>
-        <nav className="bg-white border-t border-gray-100 py-4 px-6 shadow-lg">
+        <nav className="bg-white border-t border-gray-100 py-3 px-6 shadow-lg">
           <div className="flex flex-col space-y-1">
             <Link to="/" className="text-gray-700 hover:text-[#006D77] font-medium py-2 px-2 hover:bg-gray-50 rounded-lg transition-colors text-sm" onClick={() => setIsMenuOpen(false)}>
               Home
@@ -209,7 +209,7 @@ const Header = ({ scrolled }) => {
             </Link>
             <Link
               to="/contact"
-              className="bg-[#006D77] text-white px-6 py-2.5 rounded-full hover:bg-[#00555C] text-center font-medium mt-1 transition-colors text-sm"
+              className="bg-[#006D77] text-white px-6 py-2 rounded-full hover:bg-[#00555C] text-center font-medium mt-1 transition-colors text-sm"
               onClick={() => setIsMenuOpen(false)}
             >
               Contact
